@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kara Asistente</title>
+<meta name="description" content="Prototipo PWA de Kara: wake Kara, un favor, voz y comandos WhatsApp, llamar y OBD2.">
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><span class="mark">K</span><div><h1>KARA</h1><p>ASISTENTE · PROTOTIPO PWA</p></div></div>
+    <span id="netStatus" class="pill">En línea</span>
+  </header>
+
+  <section class="hero card">
+    <p class="eyebrow">WAKE WORD</p>
+    <h2>Di: <span>«Kara, un favor»</span></h2>
+    <button id="orb" class="orb" type="button" aria-label="Activar o detener escucha">
+      <span class="orb-ring"></span><span class="orb-core">🎙️</span>
+    </button>
+    <p id="status" class="status" role="status">Toca el orbe para activar la escucha.</p>
+    <p id="transcript" class="transcript" aria-live="polite"></p>
+    <div class="row">
+      <button id="listenBtn" class="btn primary" type="button">Escuchar</button>
+      <button id="stopBtn" class="btn" type="button">Detener</button>
+      <button id="installBtn" class="btn" type="button" hidden>Instalar app</button>
+    </div>
+    <p class="hint">La escucha continua requiere permiso de micrófono y un navegador compatible (Chrome/Edge). Kara no envía mensajes ni llama sola: abre WhatsApp o el marcador para que confirmes.</p>
+  </section>
+
+  <section class="card">
+    <h3>Comando por texto</h3>
+    <form id="commandForm" class="command">
+      <input id="commandInput" type="text" autocomplete="off" placeholder="Ej.: WhatsApp a Kevin que ya voy en camino">
+      <button class="btn primary" type="submit">Ejecutar</button>
+    </form>
+    <div class="chips" aria-label="Ejemplos de comandos">
+      <button type="button" data-cmd="Kara, un favor">Kara, un favor</button>
+      <button type="button" data-cmd="WhatsApp a Kevin que ya voy en camino">WhatsApp a Kevin…</button>
+      <button type="button" data-cmd="Llama a Kevin">Llama a Kevin</button>
+      <button type="button" data-cmd="Abre OBD2">Abre OBD2</button>
+      <button type="button" data-cmd="¿Qué hora es?">¿Qué hora es?</button>
+      <button type="button" data-cmd="Ayuda">Ayuda</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card action">
+      <div class="icon">💬</div><h3>WhatsApp</h3>
+      <p>«Manda WhatsApp a Kevin que llego en 10 minutos» o di el número.</p>
+      <button class="btn wide" type="button" data-cmd="Abre WhatsApp">Abrir WhatsApp</button>
+    </article>
+    <article class="card action">
+      <div class="icon">📞</div><h3>Llamar</h3>
+      <p>«Llama a Kevin» o «Llama al 55 1234 5678».</p>
+      <button class="btn wide" type="button" data-cmd="Ayuda para llamar">Cómo llamar</button>
+    </article>
+    <article class="card action">
+      <div class="icon">🚗</div><h3>OBD2</h3>
+      <p>«Abre OBD2», «diagnóstico» o «escáner» abre Kara OBD2.</p>
+      <a class="btn wide" href="https://kara-kevin.github.io/kara-obd2/" target="_blank" rel="noopener">Abrir Kara OBD2</a>
+    </article>
+  </section>
+
+  <section class="card">
+    <h3>Contactos frecuentes</h3>
+    <p class="hint">Se guardan solo en este dispositivo (localStorage). Usa lada de país para WhatsApp, ej. 52 + 10 dígitos.</p>
+    <form id="contactForm" class="contact-form">
+      <input id="contactName" type="text" placeholder="Nombre, ej. Kevin" required>
+      <input id="contactPhone" type="tel" inputmode="tel" placeholder="Teléfono, ej. 5215512345678" required>
+      <button class="btn primary" type="submit">Guardar</button>
+    </form>
+    <ul id="contactList" class="contacts"></ul>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h3>Registro</h3><button id="clearLog" class="btn small" type="button">Limpiar</button></div>
+    <ol id="log" class="log" aria-live="polite"></ol>
+  </section>
+
+  <footer>Kara Asistente · Negro / rojo · Hecho como prototipo instalable (PWA)</footer>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
