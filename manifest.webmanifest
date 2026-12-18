@@ -1,0 +1,18 @@
+{
+  "name": "Kara Asistente",
+  "short_name": "Kara",
+  "description": "Prototipo PWA de Kara: wake Kara, un favor, voz y comandos WhatsApp, llamar y OBD2.",
+  "lang": "es-MX",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kara OBD2", "url": "https://kara-kevin.github.io/kara-obd2/", "icons": [{ "src": "icon.svg", "sizes": "any" }] }
+  ]
+}
